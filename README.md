@@ -1,90 +1,78 @@
-🛡️ NetVA – Network Vulnerability Assessment Tool
+# 🛡️ NetVA – Network Vulnerability Assessment Tool
 
-NetVA is a lightweight, defensive Network Vulnerability Assessment tool designed to provide clear visibility into network exposure without relying on ICMP (ping).
+NetVA is a lightweight, defensive **Network Vulnerability Assessment** tool designed to provide clear visibility into network exposure without relying on ICMP (ping).
 
-It focuses on real‑world usability, making it suitable for labs, small environments, and educational security assessments.
+It focuses on real-world usability, making it suitable for labs, small environments, and educational security assessments.
 
-NetVA runs on Windows, Linux, and macOS and does not require Kali Linux or administrator/root privileges.
+NetVA runs on **Windows, Linux, and macOS** and does **not require Kali Linux or administrator/root privileges**.
 
-✨ Key Features
+---
 
-🔵 Host Discovery without ICMPDetects live hosts using TCP-based probing, effective even when ping is blocked.
+## ✨ Key Features
 
-🔵 TCP Port ScanningIdentifies commonly exposed services using safe TCP connect scans.
+- 🔵 **Host Discovery without ICMP**  
+  Detects live hosts using TCP-based probing, even when ping is blocked.
 
-⚠️ Risk ClassificationAutomatically categorizes exposure levels as LOW, MEDIUM, or HIGH based on detected services.
+- 🔵 **TCP Port Scanning**  
+  Identifies commonly exposed services using safe TCP connect scans.
 
-🎨 Clean CLI ExperienceColor-coded risk levels, clear progress output, and a readable banner.
+- ⚠️ **Risk Classification**  
+  Automatically classifies exposure levels as **LOW**, **MEDIUM**, or **HIGH**.
 
-📝 Report GenerationExport results in TXT or JSON format with timestamps.
+- 🎨 **Clean CLI Experience**  
+  Color-coded output, clear progress display, and readable banner.
 
-🖥️ Cross-PlatformWorks on Windows, Linux, and macOS without special privileges.
+- 📝 **Report Generation**  
+  Export results in **TXT** or **JSON** format with timestamps.
 
-📦 Installation
+- 🖥️ **Cross-Platform**  
+  Works on Windows, Linux, and macOS without special privileges.
 
-NetVA is installed by cloning the repository and running it directly with Python.
+---
 
-Windows
+## 📦 Installation
 
-git clone https://github.com/humood-sys/netva.git
-cd netva
+NetVA can be installed **with or without Git**.
+
+---
+
+## 🪟 Windows Installation & Usage
+
+### Option 1: Download ZIP (No Git Required)
+
+1. Go to:
+   https://github.com/humood-sys/netva
+2. Click **Code → Download ZIP**
+3. Extract the files
+4. Open **PowerShell** inside the extracted folder
+5. Install dependencies:
+```powershell
 pip install -r requirements.txt
 
-Linux / macOS
-
+🐧 Linux Installation & Usage:
 git clone https://github.com/humood-sys/netva.git
 cd netva
 pip3 install -r requirements.txt
+python3 netva.py scan --target 192.168.1.0/24
 
-🚀 Usage
+🍎 macOS Installation & Usage:
+git clone https://github.com/humood-sys/netva.git
+cd netva
+pip3 install -r requirements.txt
+python3 netva.py scan --target 192.168.1.0/24
 
-NetVA can be executed directly from source after cloning the repository.
-
-Basic Scan
-
-python netva.py scan --target 192.168.1.0/24
-
-Scan Modes
-
+Scan Modes:
 quick (default): common high-value ports
-
 standard: extended port coverage
-
 python netva.py scan --target 192.168.1.0/24 --mode standard
 
-Output Formats
-
+Output Formats:
 python netva.py scan --target 192.168.1.0/24 --output json
 
 Available formats:
-
 txt
-
 json
 
-📊 Example Output
-
-[>] Scanning host 1/2: 192.168.1.101
-    Open ports: 445, 3389
-    Risk level: HIGH
-
-🧠 Design Philosophy
-
-NetVA is intentionally designed as a defensive assessment tool:
-
-No exploitation features
-
-No intrusive payloads
-
-Focus on visibility, not attack automation
-
-This makes it suitable for:
-
-Security learning environments
-
-Blue team labs
-
-Network hygiene checks
 
 ⚠️ Disclaimer
 
